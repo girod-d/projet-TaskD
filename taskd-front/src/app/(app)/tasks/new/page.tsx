@@ -22,22 +22,34 @@ export default function CreateTaskPage() {
           {/* Barre des étapes */}
           <div className="mt-[70px] flex flex-wrap items-center gap-7 text-sm md:gap-8">
 
-            <div className="flex items-center gap-1.5 border-b-2 border-[#B5D9BD] pb-2 font-semibold text-[#B5D9BD]">
+            <Link
+              href="/tasks/new"
+              className="flex items-center gap-1.5 border-b-2 border-[#B5D9BD] pb-2 font-semibold text-[#B5D9BD]"
+            >
               <span className="h-4 w-4 rounded-md bg-[#B5D9BD]" />
               Tâches
-            </div>
+            </Link>
 
-            <div className="border-b-2 border-transparent pb-2 text-[#D2D2D2]">
+            <Link
+              href="/tasks/attachments"
+              className="border-b-2 border-transparent pb-2 text-[#D2D2D2] transition-colors hover:text-[#078ED0]"
+            >
               Pièces jointes
-            </div>
+            </Link>
 
-            <div className="border-b-2 border-transparent pb-2 text-[#D2D2D2]">
+            <Link
+              href="/tasks/skills"
+              className="border-b-2 border-transparent pb-2 text-[#D2D2D2] transition-colors hover:text-[#078ED0]"
+            >
               Compétences
-            </div>
+            </Link>
 
-            <div className="border-b-2 border-transparent pb-2 text-[#D2D2D2]">
+            <Link
+              href="/tasks/tests"
+              className="border-b-2 border-transparent pb-2 text-[#D2D2D2] transition-colors hover:text-[#078ED0]"
+            >
               Tests
-            </div>
+            </Link>
           </div>
 
           {/* Formulaire et photo */}
