@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import type { Profile } from "../types";
 import ProfileList from "./ProfileList";
 import { Button } from "ui/Button";
@@ -54,12 +55,17 @@ export default function ProfileCompletion() {
             d’un délégueur de tâche.
           </p>
 
-          {/* Illustration à ajouter ultérieurement */}
-          <div className="mt-8 hidden min-h-[280px] items-center justify-center lg:flex">
-            <div className="text-sm text-gray-400">
-              Illustration à ajouter
-            </div>
-          </div>
+         {/* Illustration du profil */}
+<div className="mt-8 hidden min-h-[280px] items-center justify-center lg:flex">
+  <Image
+    src="/images/profile-illustration.png"
+    alt="Illustration pour compléter son profil"
+    width={400}
+    height={280}
+    className="h-auto w-full max-w-[400px] object-contain"
+    priority
+  />
+</div>
         </section>
 
         {/* Partie droite */}

@@ -1,6 +1,7 @@
 
 import type { Offer } from "../types";
 import { Badge } from "ui/Badge";
+import Image from "next/image";
 
 interface OfferCardProps {
   offer: Offer;
@@ -10,8 +11,15 @@ export default function OfferCard({ offer }: OfferCardProps) {
   return (
     <article className="relative flex min-h-[173px] w-full gap-[15px] rounded-[12px] bg-white px-[21px] py-[21px]">
 
-      {/* Image de l'offre : emplacement réservé */}
-      <div className="h-[60px] w-[68px] shrink-0 rounded-[7px] bg-[#E9E9E9]" />
+      {/* Image de l'offre */}
+      <div className="relative h-[60px] w-[68px] shrink-0 overflow-hidden rounded-[7px]">
+        <Image
+          src={offer.image || "/images/offre1.png"}
+          alt={offer.title || "Offre"}
+          fill
+          className="object-cover"
+        />
+      </div>
 
       {/* Description de l'offre */}
       <div className="min-w-0 flex-1">
@@ -25,7 +33,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
 
         {/* Compétences */}
         <div className="flex flex-wrap items-center gap-[8px]">
-          {offer.skills.map((skill) => (
+          {(offer.skills ?? []).map((skill) => (
             <Badge
               key={skill}
               className="px-[11px] py-[5px] text-[9px] leading-[12px]"
@@ -55,7 +63,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
           </svg>
 
           <span className="whitespace-nowrap text-[13px] font-bold text-[#292929]">
-            XOF {offer.minBudget} - {offer.maxBudget}
+            XOF {offer.minBudget ?? 0} - {offer.maxBudget ?? 0}
           </span>
         </div>
 
@@ -81,7 +89,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
             </p>
 
             <p className="text-[10px] font-bold leading-[15px] text-[#292929]">
-              {offer.deadline}
+              {offer.deadline || "Non définie"}
             </p>
           </div>
         </div>
@@ -108,7 +116,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
             </p>
 
             <p className="text-[10px] font-bold leading-[15px] text-[#292929]">
-              {String(offer.availableTasks).padStart(2, "0")}
+              {String(offer.availableTasks ?? 0).padStart(2, "0")}
             </p>
           </div>
         </div>

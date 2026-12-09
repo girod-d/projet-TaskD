@@ -1,3 +1,4 @@
+
 'use server';
 
 import { cookies } from 'next/headers';
@@ -21,17 +22,28 @@ async function saveToken(token: string) {
   });
 }
 
-export async function loginAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+export async function loginAction(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
   const parsed = loginSchema.safeParse(Object.fromEntries(formData));
+
   if (!parsed.success) {
-    return { ok: false, fieldErrors: parsed.error.flatten().fieldErrors };
+    return {
+      ok: false,
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
   }
 
   const result = await loginRequest(parsed.data);
+
   if (!result.ok) {
     return {
       ok: false,
-      message: result.status === 0 ? result.message : 'Identifiants incorrects', // US-05
+      message:
+        result.status === 0
+          ? result.message
+          : result.message || 'Identifiants incorrects',
     };
   }
 
@@ -39,13 +51,21 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
   redirect('/offers');
 }
 
-export async function registerAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+export async function registerAction(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
   const parsed = registerSchema.safeParse(Object.fromEntries(formData));
+
   if (!parsed.success) {
-    return { ok: false, fieldErrors: parsed.error.flatten().fieldErrors };
+    return {
+      ok: false,
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
   }
 
   const result = await registerRequest(parsed.data);
+
   if (!result.ok) {
     return {
       ok: false,
@@ -56,6 +76,5 @@ export async function registerAction(_prev: AuthState, formData: FormData): Prom
     };
   }
 
-  await saveToken(result.data.accessToken);
-  redirect('/offers');
+  redirect('/login?registered=true');
 }

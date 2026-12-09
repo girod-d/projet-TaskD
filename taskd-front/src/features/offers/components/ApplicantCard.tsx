@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import type { Applicant } from "../types";
 
 interface ApplicantCardProps {
@@ -17,11 +18,17 @@ export default function ApplicantCard({
 
   return (
     <article className="rounded-[12px] bg-white p-[18px]">
-
       {/* Profil */}
       <div className="flex items-start gap-3">
-        {/* Emplacement photo */}
-        <div className="h-[52px] w-[57px] shrink-0 rounded-md bg-[#E9E9E9]" />
+        {/* Photo du postulant */}
+        <div className="relative h-[52px] w-[57px] shrink-0 overflow-hidden rounded-md">
+          <Image
+            src={applicant.image}
+            alt={applicant.name}
+            fill
+            className="object-cover"
+          />
+        </div>
 
         <div className="min-w-0 flex-1">
           <h3 className="mb-1 text-[11px] font-bold text-[#222222]">

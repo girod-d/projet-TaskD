@@ -83,6 +83,7 @@ export default function OfferDetailsPage() {
           <OfferSummary
             title={offer.title}
             description={offer.description}
+            image={offer.image}
             skills={offer.skills}
             minBudget={offer.minBudget}
             maxBudget={offer.maxBudget}

@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import { Badge } from "ui/Badge";
 
 import type { TaskDetail } from "../types";
@@ -13,7 +14,15 @@ export default function TaskCard({ task }: TaskCardProps) {
 
       {/* Informations de la tâche */}
       <div className="flex gap-3">
-        <div className="h-[50px] w-[57px] shrink-0 rounded-md bg-[#E9E9E9]" />
+        {/* Image de la tâche */}
+        <div className="relative h-[50px] w-[57px] shrink-0 overflow-hidden rounded-md">
+          <Image
+            src={task.image}
+            alt={task.title}
+            fill
+            className="object-cover"
+          />
+        </div>
 
         <div className="min-w-0">
           <h3 className="mb-2 text-[11px] font-bold text-[#222222]">

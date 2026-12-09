@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -69,6 +70,32 @@ export function RegisterForm() {
             placeholder="Profession"
             error={state.fieldErrors?.profession?.[0]}
           />
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="role" className="text-sm font-medium text-gray-700">
+              Type de compte
+            </label>
+
+            <select
+              id="role"
+              name="role"
+              defaultValue=""
+              required
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm text-gray-700 outline-none focus:border-[#0092E4]"
+            >
+              <option value="" disabled>
+                Sélectionnez votre type de compte
+              </option>
+              <option value="delegator">Délégueur</option>
+              <option value="collaborator">Collaborateur</option>
+            </select>
+
+            {state.fieldErrors?.role?.[0] && (
+              <p className="text-xs text-red-600">
+                {state.fieldErrors.role[0]}
+              </p>
+            )}
+          </div>
 
           <Input
             label="Mot de passe"

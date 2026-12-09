@@ -1,3 +1,4 @@
+
 export interface Offer {
   id: number;
   title: string;
@@ -10,12 +11,9 @@ export interface Offer {
   availableTasks: number;
 }
 
-
-
-
-
 export interface TaskDetail {
   title: string;
+  image: string;
   description: string;
   skills: string[];
   minBudget: number;

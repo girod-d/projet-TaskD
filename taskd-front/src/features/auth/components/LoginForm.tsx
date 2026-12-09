@@ -1,7 +1,9 @@
+
 'use client';
 
 import React from 'react';
 import { useActionState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Input } from 'ui/Input';
@@ -12,6 +14,8 @@ const initialState: AuthState = { ok: false };
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
+  const searchParams = useSearchParams();
+  const registered = searchParams.get('registered') === 'true';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -27,6 +31,12 @@ export function LoginForm() {
 
       <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
         <form action={formAction} className="flex flex-col gap-4">
+          {registered && (
+            <div className="p-3 text-sm text-green-700 bg-green-50 rounded-lg">
+              Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.
+            </div>
+          )}
+
           {state.message && (
             <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg">
               {state.message}
